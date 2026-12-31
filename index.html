@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yavday Bosssaaayyyy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff72ad;
+    --light: #ffd5e6;
+    --purple: #a879ff;
+    --dark: #170d25;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: #ff8fca;
+    font-size: 17px;
+    pointer-events: none;
+    animation: heartFly 1s forwards;
+    text-shadow: 0 0 10px pink;
+}
+
+@keyframes heartFly {
+    0% { transform: translate(0,0) scale(.5); opacity: 1; }
+    100% { transform: translate(var(--x),-65px) scale(1.5); opacity: 0; }
+}
+
+.page {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    min-height: 100svh;
+    padding: 25px 16px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: pageIn .8s ease both;
+}
+
+.page.active { display: flex; }
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(20px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pixel {
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.8;
+    text-shadow: 3px 3px #8d3b78, 0 0 20px #ff75bd;
+}
+
+h1 {
+    font-size: clamp(17px, 4vw, 35px);
+    color: #ffc5e1;
+}
+
+.subtitle {
+    font-size: 25px;
+    color: #eab8ff;
+    margin-top: 18px;
+}
+
+.pixel-btn {
+    border: 3px solid #ffc2e2;
+    background: #a83e83;
+    color: white;
+    padding: 19px 17px;
+    font-family: 'Press Start 2P';
+    font-size: clamp(9px, 2vw, 13px);
+    line-height: 1.8;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 #52244c;
+    transition: .2s;
+    margin-top: 30px;
+    max-width: 95%;
+}
+
+.pixel-btn:hover {
+    transform: translate(3px,3px);
+    box-shadow: 2px 2px 0 #52244c;
+    background: #d84c9c;
+}
+
+.pixel-btn:active { transform: scale(.96); }
+
+.intro-text {
+    animation: textAppear 2.5s ease both;
+}
+
+@keyframes textAppear {
+    0% { opacity: 0; letter-spacing: 10px; filter: blur(8px); }
+    100% { opacity: 1; letter-spacing: 0; filter: blur(0); }
+}
+
+.pop {
+    animation: pop .6s cubic-bezier(.2,1.8,.5,1) both;
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* PASSWORD PAGE */
+.password-box {
+    margin-top: 25px;
+    background: #26142f;
+    border: 3px solid #ff9bce;
+    padding: 25px 20px;
+    box-shadow: 8px 8px #703c71;
+    width: min(360px, 92vw);
+}
+
+.password-box input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #120c20;
+    border: 2px solid #ff9bce;
+    outline: none;
+    color: white;
+    text-align: center;
+    font-family: 'VT323';
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.password-box input:focus {
+    box-shadow: 0 0 15px #ff83c5;
+}
+
+.error {
+    display: none;
+    color: #ff8dba;
+    font-size: 23px;
+    margin-top: 20px;
+    animation: shake .4s;
+    line-height: 1.4;
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.success {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: #160b22ed;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.success.show { display: flex; }
+
+.success h2 {
+    font-size: clamp(15px, 4vw, 25px);
+    color: #ffb8df;
+    line-height: 2;
+}
+
+/* LOVE LETTER PAGE */
+.envelope-area {
+    width: min(340px, 85vw);
+    height: 240px;
+    position: relative;
+    margin-top: 45px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 165px;
+    background: #f4a9c9;
+    border: 3px solid #fff0f6;
+    box-shadow: 0 0 25px #ff80c0;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d77ca8;
+    clip-path: polygon(0 0,50% 65%,100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform .8s;
+}
+
+.envelope:after {
+    content: "♥";
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a12e6a;
+    font-size: 40px;
+    z-index: 4;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open:after { opacity: 0; }
+
+.letter {
+    display: none;
+    width: min(600px, 94vw);
+    height: min(65vh, 560px);
+    overflow-y: auto;
+    background: #fff0f6;
+    color: #69334e;
+    border: 5px solid #ff9ac8;
+    padding: 25px;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 23px;
+    box-shadow: 0 0 30px #ff83c5;
+    scrollbar-color: #dc73a5 #ffe0ed;
+    animation: pop .7s both;
+}
+
+.letter h2 {
+    font-family: 'Press Start 2P';
+    font-size: 13px;
+    color: #c14d87;
+    line-height: 2;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.letter p { white-space: pre-line; }
+
+.opened .letter { display: block; }
+.opened .envelope-area { display: none; }
+
+.hint {
+    margin-top: 20px;
+    color: #ffd0e8;
+    font-size: 22px;
+}
+
+/* FINAL PAGE */
+.final-title {
+    color: #ffb6d9;
+    font-size: clamp(21px, 5vw, 43px);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 8px #ff60ae; transform: scale(1); }
+    to { text-shadow: 0 0 30px #ff8bc5, 0 0 50px #bd68ff; transform: scale(1.04); }
+}
+
+.final-heart {
+    font-size: 75px;
+    margin: 25px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@media(max-width:480px) {
+    .pixel-btn { padding: 16px 12px; }
+    .letter { font-size: 21px; padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+<div id="hearts"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <h1 class="pixel intro-text">YAVDAY<br>BOSSSSAAAAYYYYYYY♡</h1>
+
+    <p class="subtitle">A little surprise for you... ♡</p>
+
+    <button class="pixel-btn pop" id="startBtn"
+    style="visibility:hidden">
+        IVDAY CLICK CHAYYYYYY ♥
+    </button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <h1 class="pixel">HEHE</h1>
+    <p class="subtitle">Only special people can enter ♡</p>
+
+    <div class="password-box">
+        <div class="pixel" style="font-size:12px;color:#ffc4e4">
+            ENTER THE SECRET PASSWORD
+        </div>
+
+        <input id="password" type="password"
+        placeholder="???????" autocomplete="off">
+
+        <button class="pixel-btn" id="checkBtn">
+            UNLOCK ♥
+        </button>
+
+        <div class="error" id="error">
+            DAAMN ADHALLA MACHUUUUU PASWORD 😭
+            <br>TRY AGAIN !!!
+        </div>
+    </div>
+</section>
+
+<!-- SUCCESS POPUP -->
+<div class="success" id="success">
+    <h2 class="pixel">YAAAYYY<br>THATS MY GIRL ♥</h2>
+    <p class="subtitle">You unlocked my little surprise!</p>
+    <div style="font-size:35px;margin-top:20px">♥ ♥ ♥ ♥ ♥</div>
+</div>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+    <h1 class="pixel" style="font-size:clamp(13px,3vw,20px)">
+        A LETTER FOR YOU ♡
+    </h1>
+
+    
+
+    <div class="envelope-area" id="envelopeArea">
+        <div class="envelope" id="envelope"></div>
+    </div>
+
+    <p class="hint" id="openHint">...HEHEHE🫣♥...</p>
+
+    <div class="letter" id="letter">
+        <h2>TO MY FAVOURITE PERSON ♥</h2>
+
+        <p>
+HEY SOULMATE!!! 🥹❤️
+
+FIRST OF ALL, I JUST WANNA SAY HOW HAPPY I AM TO HAVE YOU IN MY LIFE.
+
+ANOTHER YEAR HAS PASSED, AND HERE WE ARE, ENTERING A NEW ONE. I DON'T KNOW WHAT THIS YEAR HAS PLANNED FOR US, BUT I GENUINELY HOPE IT BRINGS YOU ENDLESS HAPPINESS, BEAUTIFUL MEMORIES, SUCCESS AND EVERYTHING YOUR HEART WISHES FOR.
+
+YOU DESERVE ALL THE LOVE, CARE AND HAPPINESS IN THIS WORLD. NEVER FORGET HOW SPECIAL YOU ARE.
+
+SATHYAM PARANJAALLL U R SUCH A INCREDIBLE WOMAN I EVER SEEN , U R BOLD , CARING ,LOYAL , AND YALLA KARYATHILUM NALLA ACTIVAAAA U ACTUALLY HAVE A LEADERSHIP POWER IN U AND NINTAY AAA CHIRIYUM ,SAMSAROOMMM , LAUGHUMMM,THE WAY WE ANNOYY EACH OTHER , NEE PAAT PAADNADHUM YALLAM THERE IS SOMTHING MAGICAL IN THERE , NINNAY VERDHAY POLIVAAKAN PARANJADHALLA 😏, I ENJOYYY ALL MOMENTS WITH U ESPECIALLY THOSSSSSS CRAZY DUMB WEIRD HAPPIEST MOMENTS AND TALKS 🫣🤭😙😙😙 HEHHEHHEHHE LITERALLY EVERY MOMENTS WE HAD 🥹❤️ ACTUALLY SPENDING TIME WITH U IS MY FAVORATE THING🫣🤭😙 
+
+FOR ME U LIKE A BLESSING AND HONESTLY THE WAY I FEEEEEL ABOUT U IS HARD TO SQEEEZE INTO WORDS.AND ALSO I CAN SEE THAT U R WOMEN WHO STRUGLES , WORKING HARD ,GOING THROUGH SITLENT BATTLES ,TAKING RISKS IN LIFE TO MAKE UR PARENTS PROUD♥.
+
+JUST WANNA REMIND U ONE THING , DONT LET ANY PEOPLE MAKE U FEEL DOWN BUDDY♥ FLY HIGH AND I WILL ALWAYS BE BY UR SIDE❤️
+
+PARAYAAN VAAKUKAL ILLAAA BOOSSAYYYYYY!!!!!!!!!!  I AM SO PROUD TO HAVE U IN MY LIFE BUDYYY AND U R SUPER AMAZING WOMEN❤️
+
+I HOPE WE MAKE MORE SILLY MEMORIES, LAUGH AT THE MOST RANDOM THINGS, ANNOY EACH OTHER, AND KEEP CREATING MOMENTS THAT WE'LL REMEMBER FOREVER.U FEEL HOME TO ME , MY SAFE AND COMFORTTT PLACE , I DONT EVEN CARE HOW WEIRD I AM WHILE I AM WITH U AND I AM LITERALLY THE HAPPIEST PERSON WHILE BEING WITH U 🥹❤️
+
+EVEN ON DIFFICULT DAYS, I HOPE YOU REMEMBER THAT YOU ARE PRECIOUS AND THAT SOMEONE IS ALWAYS WISHING THE BEST FOR YOU.
+
+THANK YOU FOR BEING YOUUUU!!!
+
+MAY THIS NEW YEAR BE FULL OF SMILES, SURPRISES, HUGS, HAPPINESS AND LOTS AND LOTS OF LOVE.
+
+ANDDD ONE MORE THING...
+
+PLEASE KEEP THAT BEAUTIFUL SMILE ALWAYS!!!
+
+I'M SO LUCKY TO HAVE YOUUUU.
+
+MISS U DA 
+
+LOVE YOUUUUU SO MUCHHHH FIZZZZZZZZZAAAAAAAAAAAAAAAA!!! ❤️
+
+SEEEE YAAAAAAAA🥹❤️
+
+
+
+        </p>
+
+        <button class="pixel-btn" id="finishBtn">
+          ♡♡♡♡♡♡
+        </button>
+    </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page" id="page4">
+    <div class="final-heart">♥</div>
+
+    <h1 class="pixel final-title">
+        HAPPY<br>NEW YEAR
+    </h1>
+
+    <p class="subtitle">WELCOME TO ANOTHER BEAUTIFUL YEAR!</p>
+
+    <div style="font-size:30px;margin-top:25px">
+        ♡ ♡ ♡ ♡ ♡ ♡ ♡
+    </div>
+
+    <p class="hint">Made with lots of love ♡</p>
+</section>
+
+<script>
+// PAGE TRANSITIONS
+function goToPage(number) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById('page' + number).classList.add('active');
+}
+
+// PAGE 1 TEXT THEN BUTTON
+setTimeout(() => {
+    document.getElementById('startBtn').style.visibility = 'visible';
+}, 2800);
+
+document.getElementById('startBtn').onclick = () => {
+    goToPage(2);
+};
+
+// PASSWORD CHECK
+const password = document.getElementById('password');
+const error = document.getElementById('error');
+const success = document.getElementById('success');
+
+function checkPassword() {
+    if (password.value === '2032006') {
+        error.style.display = 'none';
+        success.classList.add('show');
+
+        createHearts(window.innerWidth / 2, window.innerHeight / 2, 45);
+
+        setTimeout(() => {
+            success.classList.remove('show');
+            goToPage(3);
+        }, 2600);
+    } else {
+        error.style.display = 'block';
+        error.style.animation = 'none';
+        void error.offsetWidth;
+        error.style.animation = 'shake .4s';
+        password.value = '';
+        password.focus();
+    }
+}
+
+document.getElementById('checkBtn').onclick = checkPassword;
+
+password.addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPassword();
+});
+
+// ENVELOPE OPEN
+let opened = false;
+
+document.getElementById('envelopeArea').onclick = () => {
+    if (opened) return;
+    opened = true;
+
+    document.getElementById('envelope').classList.add('open');
+
+    setTimeout(() => {
+        document.getElementById('page3').classList.add('opened');
+        document.getElementById('openHint').style.display = 'none';
+
+        const letter = document.getElementById('letter');
+        letter.style.display = 'block';
+    }, 700);
+
+    createHearts(window.innerWidth / 2, window.innerHeight / 2, 20);
+};
+
+// FINAL PAGE
+document.getElementById('finishBtn').onclick = () => {
+    goToPage(4);
+    createHearts(window.innerWidth / 2, window.innerHeight / 2, 50);
+};
+
+// PIXEL HEARTS ON MOUSE AND TOUCH
+const hearts = document.getElementById('hearts');
+
+function createHearts(x, y, amount = 3) {
+    for (let i = 0; i < amount; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = Math.random() > .5 ? '♥' : '♡';
+
+        heart.style.left = (x + (Math.random() - .5) * 50) + 'px';
+        heart.style.top = (y + (Math.random() - .5) * 40) + 'px';
+        heart.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 1100);
+    }
+}
+
+let lastHeart = 0;
+
+function heartTrail(x, y) {
+    const now = Date.now();
+    if (now - lastHeart < 65) return;
+    lastHeart = now;
+    createHearts(x, y, 1);
+}
+
+document.addEventListener('mousemove', e => {
+    heartTrail(e.clientX, e.clientY);
+});
+
+document.addEventListener('touchmove', e => {
+    const touch = e.touches[0];
+    if (touch) heartTrail(touch.clientX, touch.clientY);
+}, {passive:true});
+
+document.addEventListener('touchstart', e => {
+    const touch = e.touches[0];
+    if (touch) createHearts(touch.clientX, touch.clientY, 3);
+}, {passive:true});
+
+// BACKGROUND CONFETTI (10% OPACITY)
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 85; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 5 + 2,
+        speed: Math.random() * 1 + .3,
+        rotation: Math.random() * 6,
+        color: ['#ff83bd','#c68aff','#ffffff','#ffb6d9'][
+            Math.floor(Math.random() * 4)
+        ]
+    });
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = 0.10;
+        ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += .01;
+
+        if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animateConfetti);
+}
+
+animateConfetti();
+</script>
+
+</body>
+</html>
